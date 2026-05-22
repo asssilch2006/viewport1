@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PREMIERE_DIRECTOR | Echoes of Mars</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-error-container": "#ffdad6",
+                "on-primary-container": "#002022",
+                "on-secondary-container": "#9db2ff",
+                "primary-fixed": "#6ff6ff",
+                "on-background": "#e5e2e1",
+                "surface-container-low": "#1c1b1b",
+                "inverse-on-surface": "#313030",
+                "surface": "#131313",
+                "outline": "#708485",
+                "error-container": "#93000a",
+                "on-secondary-fixed": "#00164e",
+                "surface-variant": "#353534",
+                "outline-variant": "#3a494b",
+                "on-tertiary-container": "#254188",
+                "tertiary-fixed": "#dbe1ff",
+                "tertiary-container": "#97b0ff",
+                "surface-dim": "#131313",
+                "secondary": "#9ecee1",
+                "surface-container-lowest": "#0e0e0e",
+                "on-tertiary": "#082b72",
+                "tertiary": "#bfcdff",
+                "on-tertiary-fixed-variant": "#27438a",
+                "error": "#ffb4ab",
+                "surface-container-high": "#2a2a2a",
+                "on-primary": "#00373a",
+                "secondary-container": "#1c4f5f",
+                "on-secondary": "#003544",
+                "on-surface-variant": "#b9cacb",
+                "tertiary-fixed-dim": "#b4c5ff",
+                "on-primary-fixed": "#002022",
+                "primary-container": "#00f3ff",
+                "on-primary-fixed-variant": "#004f53",
+                "secondary-fixed": "#baeafe",
+                "on-tertiary-fixed": "#00174b",
+                "primary": "#00dce6",
+                "surface-container": "#201f1f",
+                "on-error": "#690005",
+                "surface-bright": "#3a3939",
+                "inverse-surface": "#e5e2e1",
+                "surface-container-highest": "#353534",
+                "secondary-fixed-dim": "#9ecee1",
+                "background": "#131313",
+                "on-surface": "#e5e2e1",
+                "surface-tint": "#00dce6",
+                "inverse-primary": "#00696f",
+                "primary-fixed-dim": "#00dce6",
+                "on-secondary-fixed-variant": "#194d5d"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "container-padding": "2.5rem",
+                "gutter": "1.5rem",
+                "element-gap": "0.75rem",
+                "section-gap": "4rem"
+            },
+            "fontFamily": {
+                "display-lg": ["Space Grotesk"],
+                "label-sm": ["Space Grotesk"],
+                "body-lg": ["Inter"],
+                "headline-md": ["Space Grotesk"],
+                "body-md": ["Inter"],
+                "headline-lg": ["Space Grotesk"]
+            },
+            "fontSize": {
+                "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>@keyframes film-grain {
+    0%, 100% {
+        transform: translate(0, 0);
+        } 10% {
+        transform: translate(-5%, -5%);
+        } 20% {
+        transform: translate(-10%, 5%);
+        } 30% {
+        transform: translate(5%, -10%);
+        } 40% {
+        transform: translate(-5%, 15%);
+        } 50% {
+        transform: translate(-10%, 5%);
+        } 60% {
+        transform: translate(15%, 0);
+        } 70% {
+        transform: translate(0, 10%);
+        } 80% {
+        transform: translate(-15%, 0);
+        } 90% {
+        transform: translate(10%, 5%);
+        }
+    }
+.film-grain::after {
+    content: "";
+    position: fixed;
+    top: -100%;
+    left: -100%;
+    right: -100%;
+    bottom: -100%;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuD2oX-u7RJtWiru1zajmFlz9rrL8X_UJR5R7wSmdE1V6kLk1YV0JvSIdYv1DQcp7mDM2WSvYuXDp2kElP-rO-u7Wsx0l-4DMypmmuSsQZvPU2RykwOuSeDOZZmcZuntmMf1LkQ1TR2JuGQmoyGLY6-jlf6OaUEGCvrKT8eYlETvuAT74YpH4WPQRhw2cIxCI4RpyHZIxlP6r6mhYv5uj3DarjhA8MjJwMg_xYiLHGMsBBRsDzmrLCZpObHHRucjVJhcwRdP3ebwX7Nj);
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+    animation: film-grain 8s steps(10) infinite
+    }
+.neon-blue-border-top {
+    border-top: 1px solid rgba(0, 243, 255, 0.4)
+    }
+.cinematic-glow {
+    box-shadow: 0 0 20px rgba(0, 220, 230, 0.2)
+    }
+.sprocket-hole {
+    width: 12px;
+    height: 12px;
+    background-color: #0A0A0A;
+    border-radius: 2px
+    }
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px
+    }
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent
+    }
+.focus-mode-active {
+    overflow: hidden
+    }
+.focus-overlay {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out
+    }
+.focus-mode-active .focus-overlay {
+    opacity: 1;
+    pointer-events: auto
+    }</style>
+</head>
+<body class="bg-background text-on-background font-body-md film-grain overflow-x-hidden selection:bg-primary-container/30 selection:text-primary">
+<!-- SPLASH SCREEN -->
+<section class="fixed inset-0 z-[100] bg-surface flex flex-col items-center justify-center transition-transform duration-1000 ease-in-out" id="splash">
+<div class="absolute inset-0 opacity-20" style="background: radial-gradient(circle, rgba(0, 243, 255, 0.1) 0%, rgba(0,0,0,0) 70%);"></div>
+<div class="text-center relative z-10">
+<h1 class="font-display-lg text-display-lg text-primary tracking-[0.3em] uppercase mb-12 opacity-0 translate-y-4 animate-[fadeInUp_1s_ease-out_forwards]">Echoes of Mars</h1>
+<button class="group relative px-12 py-4 bg-primary text-on-primary font-label-sm tracking-widest overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95" id="enter-btn">
+<span class="relative z-10">DIRECTOR'S CUT</span>
+<div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[0%] transition-transform duration-500"></div>
+</button>
+</div>
+</section>
+<!-- TOP NAVIGATION SHELL -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-padding h-20 bg-surface/60 backdrop-blur-[12px] border-b border-outline-variant/30">
+<div class="font-display-lg text-headline-md font-bold text-primary tracking-[0.2em] uppercase">PREMIERE_DIRECTOR</div>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="font-label-sm text-primary border-b-2 border-primary pb-1" href="#">Projects</a>
+<a class="font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Timeline</a>
+<a class="font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Rushes</a>
+<a class="font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Cast</a>
+</nav>
+<div class="flex items-center gap-element-gap">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded transition-all">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded transition-all">settings</button>
+<img alt="Director Profile Avatar" class="w-10 h-10 rounded-full border border-primary/30" data-alt="A close-up studio portrait of a distinguished film director with salt-and-pepper hair, wearing a dark turtleneck. The lighting is dramatic chiaroscuro, emphasizing textures and shadows. The aesthetic is monochromatic with deep blacks and rich shadows, perfectly aligned with a premium cinematic production environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp0JR7hdmflXth13TZ7R9-rfioDFpU-7yYnWchOx5EAWQJQ0EXeITYg7tf7lZepWonc4j5xMGtDgMp6haIScGhT0GBFecHD1fPy0khR2m7QMkFz10BI9giYYpn_XcA_nJcUypRjB_4tMxo83JhtLFXuh3dX1dHLLEbcdKfEpHAv2ECZlHY4vM8sC8xaW_iN10QJqzZsMXravQUN2v_uCc1_afoQFWKnSbgthRHoJ5HaK4aZIKIiVBPfrrdEWLogIlZ9Egxbui1dfCa"/>
+</div>
+</header>
+<!-- SIDE NAVIGATION SHELL -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-gutter border-r border-outline-variant/30 bg-surface-container-lowest/95 backdrop-blur-[12px] w-72 pt-24 hidden lg:flex">
+<div class="px-6 mb-12">
+<h2 class="font-display-lg text-headline-sm text-primary mb-1">STUDIO_ONE</h2>
+<p class="font-label-sm text-on-surface-variant opacity-60">IN PRODUCTION</p>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 bg-primary-container/20 text-primary border-r-2 border-primary translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-sm uppercase tracking-widest">Script</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">view_carousel</span>
+<span class="font-label-sm uppercase tracking-widest">Storyboards</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm uppercase tracking-widest">Budget</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm uppercase tracking-widest">Team</span>
+</a>
+</nav>
+<div class="px-6 py-6 border-t border-outline-variant/30">
+<button class="w-full bg-primary text-on-primary font-label-sm py-3 tracking-widest hover:brightness-110 transition-all">NEW_SCENE</button>
+</div>
+</aside>
+<!-- MAIN CONTENT CANVAS -->
+<main class="lg:ml-72 pt-24 px-container-padding pb-section-gap min-h-screen">
+<!-- DASHBOARD HERO: POSTERS -->
+<section class="mb-section-gap">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-display-lg text-headline-lg uppercase tracking-tight">Active Productions</h2>
+<p class="font-body-md text-on-surface-variant">4 Projects Currently in Post-Production</p>
+</div>
+<button class="px-6 py-2 border border-primary/30 text-primary font-label-sm uppercase tracking-widest hover:bg-primary/10 transition-all" id="focus-toggle">Focus Mode</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Project Card 1 -->
+<div class="group relative aspect-[2/3] bg-surface-container overflow-hidden neon-blue-border-top transition-all duration-500 hover:scale-[1.02]">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500" data-alt="A cinematic science fiction movie poster for 'Echoes of Mars'. It features a vast, desolate Martian landscape with deep red sands and a lone astronaut figure standing against a colossal, dusty orange sun setting behind jagged black mountains. The color palette is dominated by intense reds, scorched oranges, and deep noir-black silhouettes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJb2Fcohn7YwetpdM1hsRTwRf9tbLwSaFYQiAr7XKkz8JP2JyeyZWmV8OKigSCVd3VyYXAB588iOy-WUQcp-HgafwJUx2QtsCGSb8cjioTJDG-BMl1WF0IsuDZdqrFHLyhnT012U8irz6gKpD2gOrk4hgLBwnFxFkHY2d5gm0GGjCPJTdQ83ApccR0pKpx6lEZ9AbeQuDYXhTanR4C8HzSeY-NuBRP0hsXvTwoGMteW65inoQjwe4zx2dOYpb5C0oUjqhO_W_soyDQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<h3 class="font-display-lg text-headline-md text-white mb-2 uppercase">Echoes of Mars</h3>
+<div class="w-full h-1 bg-white/20 relative">
+<div class="absolute left-0 top-0 h-full bg-primary w-3/4 shadow-[0_0_10px_#00dce6]"></div>
+</div>
+<p class="mt-2 font-label-sm text-primary">75% COMPLETE</p>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="group relative aspect-[2/3] bg-surface-container overflow-hidden neon-blue-border-top transition-all duration-500 hover:scale-[1.02]">
+<img class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500" data-alt="A stylized movie poster for 'Neon Nights'. The scene depicts a rain-slicked futuristic city alley illuminated by vibrant pink and electric blue neon signs. A mysterious figure in a trench coat is reflected in a puddle. The aesthetic is high-contrast cyberpunk with deep obsidian shadows and luminous, glowing highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjzDEQNihkYunorPkyPBBScVB3zVJvSQwoJBydaC2R9jo1-O6qveUAH-emP4I6R70C-Nw_M4jRxmKMOcV3004uGfDpJycjXwV9RjAzpFo43EQVow_SItVWO-Du7vNMsip3Ss5QbjecKmKevOuRZjlUKzPl4v4_SAZTgYYGiRhWl-teOzuL0k9jFvV2MdTobw8fvyg4bkATOEUaxuXrv5Q5_p5_eH-_91hUxPiwfYMPhm1-uYhk8REhtQyrMnZ4IiT2djK2hd_Rr3yP"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<h3 class="font-display-lg text-headline-md text-white mb-2 uppercase">Neon Nights</h3>
+<div class="w-full h-1 bg-white/20 relative">
+<div class="absolute left-0 top-0 h-full bg-secondary w-1/2 shadow-[0_0_10px_#9ecee1]"></div>
+</div>
+<p class="mt-2 font-label-sm text-secondary">50% COMPLETE</p>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="group relative aspect-[2/3] bg-surface-container overflow-hidden neon-blue-border-top transition-all duration-500 hover:scale-[1.02]">
+<img class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500" data-alt="A minimalist poster for 'Silent Desert'. An expansive, sun-bleached desert under a pale, midday sky. A single, weathered wooden structure stands lonely in the vastness. The mood is eerie and quiet, using a palette of washed-out golds, pale sands, and harsh, dark shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL4ccAVkkwq_YjFxtr_lfs_n_ofhZU7t5az8OeFsz7Ncyh010DwWmFPTo5LFJXDe-WptNyVGc8ZquknPWY_yI0aXqplfivuqPTEYZpe1m_I6npNt4z3benN8LEsDuFE8jvAjQ36Xegml-5srOah6CopfzfBaf4gtqbNrV-EPKEM6nKwUAeKWh2GSXN1iiYxszbu6dzLa6LEz1o7Zn2zEtaO80uYjjG_iIoCE-fdMkMOT0F6JeP2yotEXE5jg0OF-rxPi8UPk2EVzFP"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<h3 class="font-display-lg text-headline-md text-white mb-2 uppercase">Silent Desert</h3>
+<div class="w-full h-1 bg-white/20 relative">
+<div class="absolute left-0 top-0 h-full bg-primary w-1/4 shadow-[0_0_10px_#00dce6]"></div>
+</div>
+<p class="mt-2 font-label-sm text-primary">25% COMPLETE</p>
+</div>
+</div>
+<!-- Project Card 4 -->
+<div class="group relative aspect-[2/3] bg-surface-container overflow-hidden neon-blue-border-top transition-all duration-500 hover:scale-[1.02]">
+<img class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500" data-alt="A dramatic cosmic poster for 'Void'. A swirling black hole at the center of a dense nebula, ejecting streams of stellar matter. The lighting is intense and localized, with deep velvet blacks contrasted against brilliant golden and blue plasma filaments. The style is grand, atmospheric, and highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByDR5DDsrR6zAOpDm5xeMqjRRUXNhG6P19XRB8JHHqL7F5I9QGgQtX-szxg9gP8VWh-Q01GDpR8faVXmMf9Zb1dIoJtn4ifGlStQZCpmTEnKS_lBxeBfl9E3V-h73YQp4ZCbZxfPKdZCQX2qXa8Y7514U3_YcquJzzGtjqFXaUFz9MDMhvTAUEeZx5g_7cmOt7U8oCJ-CmIZ1C7_KrIN6MwJNsLroDtR2P4EjJDozWEw4jBugL7bFCDwexEK938dLcLc6UUfOSw269"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<h3 class="font-display-lg text-headline-md text-white mb-2 uppercase">Void</h3>
+<div class="w-full h-1 bg-white/20 relative">
+<div class="absolute left-0 top-0 h-full bg-error w-0.1 shadow-[0_0_10px_#ffb4ab]"></div>
+</div>
+<p class="mt-2 font-label-sm text-error">PRE-PRODUCTION</p>
+</div>
+</div>
+</div>
+</section>
+<!-- PROJECT BOARD -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Left: Scene Tasks -->
+<div class="xl:col-span-3 space-y-gutter">
+<div class="p-6 bg-surface-container-low backdrop-blur-[12px] neon-blue-border-top">
+<h4 class="font-label-sm uppercase tracking-widest text-primary mb-6">Scene Tasks</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-6 h-6 border border-primary/50 flex items-center justify-center group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary">done</span>
+</div>
+<span class="font-body-md text-on-surface line-through opacity-40">Opening Chase Sequence</span>
+</div>
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-6 h-6 border border-primary/50 flex items-center justify-center group-hover:border-primary transition-colors"></div>
+<span class="font-body-md text-on-surface">Mars Surface Landing</span>
+</div>
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-6 h-6 border border-primary/50 flex items-center justify-center group-hover:border-primary transition-colors"></div>
+<span class="font-body-md text-on-surface">Base Camp Discovery</span>
+</div>
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-6 h-6 border border-primary/50 flex items-center justify-center group-hover:border-primary transition-colors"></div>
+<span class="font-body-md text-on-surface">Sandstorm Escape</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Center: Budget & Waveforms -->
+<div class="xl:col-span-6 space-y-gutter">
+<!-- Film Strip Budget Bar -->
+<div class="p-8 bg-surface-container-low backdrop-blur-[12px] neon-blue-border-top relative overflow-hidden">
+<div class="flex justify-between items-baseline mb-4">
+<h4 class="font-label-sm uppercase tracking-widest text-primary">Production Budget</h4>
+<span class="font-display-lg text-headline-md text-white">$2.4M <span class="text-on-surface-variant text-sm font-normal">/ $3.2M</span></span>
+</div>
+<div class="relative py-4 flex flex-col items-center">
+<!-- Filmstrip edge -->
+<div class="absolute top-0 left-0 w-full flex justify-between px-2">
+<div class="flex gap-4"><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div></div>
+<div class="flex gap-4"><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div></div>
+</div>
+<!-- Main Bar -->
+<div class="w-full h-12 bg-white/5 border-y border-outline-variant/30 relative mt-2">
+<div class="h-full bg-primary/40 relative overflow-hidden" style="width: 75%;">
+<div class="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(0,243,255,0.2)_50%,transparent_100%)] animate-[shimmer_2s_infinite]"></div>
+</div>
+</div>
+<!-- Bottom edge -->
+<div class="absolute bottom-0 left-0 w-full flex justify-between px-2">
+<div class="flex gap-4"><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div></div>
+<div class="flex gap-4"><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div></div>
+</div>
+</div>
+</div>
+<!-- Waveforms Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="p-6 bg-surface-container-low neon-blue-border-top">
+<p class="font-label-sm uppercase tracking-widest text-on-surface-variant mb-4">Ambience Track</p>
+<canvas class="w-full h-16" id="waveform-1"></canvas>
+</div>
+<div class="p-6 bg-surface-container-low neon-blue-border-top">
+<p class="font-label-sm uppercase tracking-widest text-on-surface-variant mb-4">Dialogue Mix</p>
+<canvas class="w-full h-16" id="waveform-2"></canvas>
+</div>
+<div class="p-6 bg-surface-container-low neon-blue-border-top">
+<p class="font-label-sm uppercase tracking-widest text-on-surface-variant mb-4">Foley Stems</p>
+<canvas class="w-full h-16" id="waveform-3"></canvas>
+</div>
+<div class="p-6 bg-surface-container-low neon-blue-border-top border-primary/50">
+<p class="font-label-sm uppercase tracking-widest text-primary mb-4">Score (Master)</p>
+<canvas class="w-full h-16" id="waveform-final"></canvas>
+</div>
+</div>
+</div>
+<!-- Right: Team Management -->
+<div class="xl:col-span-3 space-y-gutter">
+<div class="p-6 bg-surface-container-low backdrop-blur-[12px] neon-blue-border-top h-full">
+<h4 class="font-label-sm uppercase tracking-widest text-primary mb-6">Production Crew</h4>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 grayscale border border-white/10 hover:grayscale-0 transition-all cursor-pointer" data-alt="A high-fashion studio portrait of a female cinematographer with sharp features and intense eyes. The lighting is cold and atmospheric, suggesting a futuristic or high-stakes production environment. Deep noir aesthetic with crisp focus and professional cinematic depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU8257i5qNc3Fzm3vdxDlCEoPJsaSgpseLcuT3S42BAqBdXx5tZnkq5kFLOqXGGOAmB2qDzH56E9Z9OBoKcVMt5SsIFUR-paxrFM88R-Ff2wRyWwMvmvy1WEsa5wlzmKQ1KIYosgG8EiqvcyRfzQF3hNM93XzqmBv_4TmGNzdSncLEF_nmBTO-SYIyOhPWL9RcZhPMeb3TcFqGR-afgAUPJkB8zI89-Dv3lDEB2jJxcBPoel6J2O6V1jJRwOY3NBGZdc33WElgP0n8"/>
+<div>
+<p class="font-body-md font-bold">Elena Vance</p>
+<p class="font-label-sm text-on-surface-variant text-[10px]">DIRECTOR OF PHOTOGRAPHY</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 grayscale border border-white/10 hover:grayscale-0 transition-all cursor-pointer" data-alt="A professional headshot of a male sound designer in a dark studio setting. He is wearing high-end monitor headphones around his neck. The lighting is moody and focused, highlighting facial features with soft, blue-toned rim lighting typical of a high-end editing suite environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYJd1RjEbrEEY1mLjwwKbUv_nI2M7YMP38rZF67YLV2x7yuUTuly2WUoryx5x8Dmlq8H6DSR3aTjTqJJav8CUjkQrJ2-n3-woh3DpRLaD3eIpQT42XWhPypYT3au0tP-UMcRQNow09NzUbWJSynQ2i4NMVXwRRg6ajMfXvuKC4Y-ExrtVJDN7PHO89mMHElsNqoGVTkqFg9aITDk0sf4pYd41YtwIdibBJKF8FLUBSyZucNGl2lwsVsZr6WskIElZl9LagdSD5Err-"/>
+<div>
+<p class="font-body-md font-bold">Marcus Thorne</p>
+<p class="font-label-sm text-on-surface-variant text-[10px]">SOUND DESIGNER</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 grayscale border border-white/10 hover:grayscale-0 transition-all cursor-pointer" data-alt="A portrait of a female executive producer in a minimalist, luxury office environment. She has a confident expression and is dressed in sharp, designer business attire. The color palette is composed of deep blacks, soft silvers, and warm wooden accents, conveying power and prestige." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGgdcUxqfFFdGlSpZbSjUJdtUN7AdEHPXSjeZoUcGLXn3micPTDvsPWfmjurdYPoRMPt9yZxNaCgRy826h0vuvK9kUmsp9jfhKC5IHMDBrGbSz2xMMNoa4yump0dQR3KialBHlcl_tIjx5dvvaxMpUykPF4ue9PYDUBWXU4KODGawy7aE82zGESwt76BurVJEpZqyxiJwP8_n67NbcpiqueTj98Da30FEcFehmUvrxLgLoipR-WuxyAFhvrJx2B1Y-41d3Xu-RIB6n"/>
+<div>
+<p class="font-body-md font-bold">Sarah Jenkins</p>
+<p class="font-label-sm text-on-surface-variant text-[10px]">EXECUTIVE PRODUCER</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FOCUS MODE OVERLAY -->
+<div class="focus-overlay fixed inset-0 z-[200] bg-surface flex flex-col items-center justify-center p-20 text-center" id="focus-overlay">
+<button class="absolute top-10 right-10 material-symbols-outlined text-4xl text-primary-container hover:scale-110 transition-transform" id="focus-close">close</button>
+<div class="max-w-4xl w-full">
+<h2 class="font-display-lg text-display-lg text-white uppercase tracking-[0.4em] mb-20 animate-pulse">ECHOES_LIVE</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+<div class="space-y-12">
+<div class="space-y-2">
+<p class="font-label-sm tracking-widest text-primary">REMAINING SHOTS</p>
+<p class="font-display-lg text-display-lg">08</p>
+</div>
+<div class="space-y-2">
+<p class="font-label-sm tracking-widest text-primary">REMAINING BUDGET</p>
+<p class="font-display-lg text-display-lg">$0.8M</p>
+</div>
+</div>
+<div class="space-y-8">
+<p class="font-label-sm tracking-widest text-error">LIVE FREQUENCY</p>
+<canvas class="w-full h-40" id="waveform-focus"></canvas>
+<p class="font-label-sm text-on-surface-variant uppercase">ACTIVE SYNC: [74.2fps]</p>
+</div>
+</div>
+</div>
+</div>
+<!-- MEDIA VIEWER MODAL -->
+<div class="hidden fixed inset-0 z-[300] bg-black/95 flex items-center justify-center p-12" id="media-viewer">
+<div class="relative w-full max-w-6xl aspect-video bg-surface-container-low border border-primary/20 flex flex-col">
+<button class="absolute -top-12 right-0 text-white font-label-sm uppercase tracking-widest flex items-center gap-2" id="media-close">Close <span class="material-symbols-outlined">close</span></button>
+<div class="flex-1 flex items-center justify-center overflow-hidden group">
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-8xl text-primary/40 group-hover:scale-110 group-hover:text-primary transition-all cursor-pointer">play_circle</span>
+</div>
+<img class="w-full h-full object-cover opacity-30" data-alt="A wide cinematic landscape frame of the Martian surface. The terrain is rocky and covered in orange dust, with long blue shadows cast by jagged craters. In the distance, a small, futuristic research outpost glows faintly. The shot is composed with a low-angle perspective, emphasizing the scale of the environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUY5fzdeC5D1-B_oGthawSJblTjM29m8lqM9tGJTuMjpKRaAPEO4PrEoTBbKwD8WB4v6FbdgFfUZ-GX7eAjrUUIGiZ9akl8MklEEZTxX5ao_SLZV7heZU-6bQReXrHKrBxBGpQhKbzrKsRNr-sPC1yHf-vmw6gPsA2MwhQFU9BdL6wW9cFFCxQpV8QMN4ZH6O4D9YUGhoxjvdODxHh2mLduuGPzi4iR8T6MbycJVMCOn2RApdGpK1V5BZvWXwqhy7Uk0GuuPRKBvIQ"/>
+</div>
+<div class="h-32 bg-surface p-6 flex flex-col justify-center border-t border-outline-variant/30">
+<div class="relative h-12 w-full bg-white/5 cursor-pointer">
+<canvas class="absolute inset-0 w-full h-full" id="waveform-scrubber"></canvas>
+<div class="absolute left-1/3 top-0 h-full w-[2px] bg-primary shadow-[0_0_15px_#00dce6]"></div>
+</div>
+<div class="flex justify-between mt-2 font-label-sm text-[10px] text-on-surface-variant">
+<span>00:12:45:04</span>
+<span>PROJECT: ECHOES_OF_MARS_V12</span>
+<span>00:24:00:00</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // DOM Elements
+        const enterBtn = document.getElementById('enter-btn');
+        const splash = document.getElementById('splash');
+        const focusToggle = document.getElementById('focus-toggle');
+        const focusOverlay = document.getElementById('focus-overlay');
+        const focusClose = document.getElementById('focus-close');
+        
+        // Interaction: Splash Screen Transition
+        enterBtn.addEventListener('click', () => {
+            splash.style.transform = 'translateY(-100%)';
+            setTimeout(() => splash.classList.add('hidden'), 1000);
+        });
+
+        // Interaction: Focus Mode Logic
+        focusToggle.addEventListener('click', () => {
+            document.body.classList.add('focus-mode-active');
+        });
+
+        focusClose.addEventListener('click', () => {
+            document.body.classList.remove('focus-mode-active');
+        });
+
+        // Waveform Animation Logic
+        function drawWaveform(canvasId, color, type = 'jagged') {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            
+            function resize() {
+                canvas.width = canvas.offsetWidth * dpr;
+                canvas.height = canvas.offsetHeight * dpr;
+                ctx.scale(dpr, dpr);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            let offset = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.beginPath();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2;
+                
+                const w = canvas.offsetWidth;
+                const h = canvas.offsetHeight;
+                const centerY = h / 2;
+                
+                ctx.moveTo(0, centerY);
+                
+                for (let x = 0; x < w; x++) {
+                    let y;
+                    if (type === 'jagged') {
+                        // Create high-frequency "noise" waveform
+                        y = centerY + Math.sin(x * 0.1 + offset) * (Math.random() * 15);
+                    } else if (type === 'straight') {
+                        // Create a clean "mastered" look
+                        y = centerY + Math.sin(x * 0.05 + offset) * 2;
+                    } else if (type === 'pulse') {
+                        // Create aggressive red pulse for focus mode
+                        const pulse = Math.sin(x * 0.02 + offset) * 40;
+                        y = centerY + pulse + (Math.random() * 10);
+                    }
+                    ctx.lineTo(x, y);
+                }
+                
+                ctx.stroke();
+                offset += 0.05;
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Initialize Waveforms
+        window.addEventListener('DOMContentLoaded', () => {
+            // Dashboard Waveforms
+            drawWaveform('waveform-1', '#ffb4ab', 'jagged');
+            drawWaveform('waveform-2', '#ffb4ab', 'jagged');
+            drawWaveform('waveform-3', '#ffb4ab', 'jagged');
+            drawWaveform('waveform-final', '#00dce6', 'straight');
+            
+            // Focus Waveform
+            drawWaveform('waveform-focus', '#ffb4ab', 'pulse');
+
+            // Scrubber Waveform
+            drawWaveform('waveform-scrubber', '#b9cacb', 'straight');
+        });
+
+        // Simple Media Viewer Toggle (Triggered by poster click)
+        document.querySelectorAll('.aspect-\\[2\\/3\\]').forEach(card => {
+            card.addEventListener('click', () => {
+                document.getElementById('media-viewer').classList.remove('hidden');
+            });
+        });
+
+        document.getElementById('media-close').addEventListener('click', () => {
+            document.getElementById('media-viewer').classList.add('hidden');
+        });
+
+        // Micro-interaction: Mouse parallax for grain
+        document.addEventListener('mousemove', (e) => {
+            const amount = 5;
+            const x = (e.clientX / window.innerWidth - 0.5) * amount;
+            const y = (e.clientY / window.innerHeight - 0.5) * amount;
+            // Subtle shift to make the grain feel "floaty"
+            document.querySelector('.film-grain').style.backgroundPosition = `${x}px ${y}px`;
+        });
+    </script>
+</body></html>
